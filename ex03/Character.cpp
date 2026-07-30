@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Character.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mshershe <mshershe@student.42amman.com>    +#+  +:+       +#+        */
+/*   By: mshershe <mshershe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:43:24 by mshershe          #+#    #+#             */
-/*   Updated: 2026/02/11 20:06:22 by mshershe         ###   ########.fr       */
+/*   Updated: 2026/02/12 18:10:55 by mshershe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,14 +51,14 @@ Character::Character(const Character& instance)
 	{
 		if (instance.inventory[i])
 			this->inventory[i] = instance.inventory[i]->clone();
-		else 
+		else
 			this->inventory[i] = NULL;
 	}
 	for (int i = 0; i < 100; i++)
 	{
 		if (instance.floor[i])
 			this->floor[i] = instance.floor[i]->clone();
-		else 
+		else
 			this->floor[i] = NULL;
 	}
 	this->floorCount = instance.floorCount;
@@ -82,7 +82,7 @@ Character& Character::operator=(const Character& instance)
 		this->floorCount = instance.floorCount;
 	}
 	std::cout<< "The Assignment operator of Character is called" << std::endl;
-	return (*this); 
+	return (*this);
 }
 
 Character::~Character()
@@ -116,7 +116,7 @@ void Character::equip(AMateria* m)
 {
 	if (!m)
 		return ;
-		
+
 	for (int i = 0; i < 4; i++)
 	{
 		if (this->inventory[i] == NULL)
@@ -134,13 +134,19 @@ void Character::unequip(int idx)
 		std::cout << "Index out of bounds." << std::endl;
 		return ;
 	}
-	for (int i = 0; i < 100; i++)
+	int i = 0;
+	for (; i < 100; i++)
 	{
 		if (this->floor[i] == NULL)
 		{
 			this->floor[i] = this->inventory[idx];
 			break ;
 		}
+	}
+	if (i == 100)
+	{
+		std::cout << "The floor is too full to through anything in, keep your equipment with you !" << std::endl;
+		return ;
 	}
 	this->inventory[idx] = NULL;
 }
@@ -152,5 +158,5 @@ void Character::use(int idx, ICharacter& target)
 		std::cout << "No materia to use." << std::endl;
 		return ;
 	}
-	this->inventory[idx]->use(target);	
-} 
+	this->inventory[idx]->use(target);
+}
